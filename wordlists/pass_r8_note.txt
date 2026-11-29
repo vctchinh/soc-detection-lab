@@ -1,0 +1,3 @@
+pass_r8.txt được tạo bằng: shuf -n 50 ~/pass.txt > /tmp/pass_r8.txt
+Không reproduce được chính xác vì random.
+Kết quả: hydra tìm ra password 'victim' do shuf ngẫu nhiên lấy trúng dòng cuối.

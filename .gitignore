@@ -16,3 +16,19 @@
 .DS_Store
 Thumbs.db
 *~
+
+# Datasets — raw logs va snapshots khong push len Git
+datasets/raw/
+datasets/snapshots/
+datasets/processed/
+
+# Wordlists chua pass that
+wordlists/pass_full_88lines.txt
+wordlists/pass_r6_20lines.txt
+wordlists/pass_r7_30lines.txt
+wordlists/pass_r9_86lines.txt
+wordlists/pass_r10_10lines.txt
+wordlists/pass_r10_10lines.txt
+
+# Models
+models/
