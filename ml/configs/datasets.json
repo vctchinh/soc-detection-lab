@@ -1,0 +1,124 @@
+{
+  "ait_ads_v1": {
+    "loader": "ait_alert_jsonl_v1",
+    "source_version": "Zenodo 8263181 v1",
+    "license": "CC BY 4.0",
+    "upstream_revision": "ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+    "files": {
+      "ait_ads/fox_aminer.json": {
+        "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4",
+        "rows": 10581
+      },
+      "ait_ads/fox_wazuh.json": {
+        "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51",
+        "rows": 462523
+      },
+      "ait_ads/harrison_aminer.json": {
+        "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92",
+        "rows": 10194
+      },
+      "ait_ads/harrison_wazuh.json": {
+        "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10",
+        "rows": 583754
+      },
+      "ait_ads/russellmitchell_aminer.json": {
+        "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f",
+        "rows": 4056
+      },
+      "ait_ads/russellmitchell_wazuh.json": {
+        "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832",
+        "rows": 41488
+      },
+      "ait_ads/santos_aminer.json": {
+        "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f",
+        "rows": 4266
+      },
+      "ait_ads/santos_wazuh.json": {
+        "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b",
+        "rows": 126513
+      },
+      "ait_ads/shaw_aminer.json": {
+        "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c",
+        "rows": 2243
+      },
+      "ait_ads/shaw_wazuh.json": {
+        "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8",
+        "rows": 68539
+      },
+      "ait_ads/wardbeck_aminer.json": {
+        "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd",
+        "rows": 3053
+      },
+      "ait_ads/wardbeck_wazuh.json": {
+        "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117",
+        "rows": 88204
+      },
+      "ait_ads/wheeler_aminer.json": {
+        "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e",
+        "rows": 12222
+      },
+      "ait_ads/wheeler_wazuh.json": {
+        "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc",
+        "rows": 603939
+      },
+      "ait_ads/wilson_aminer.json": {
+        "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f",
+        "rows": 8943
+      },
+      "ait_ads/wilson_wazuh.json": {
+        "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478",
+        "rows": 625303
+      },
+      "labels.csv": {
+        "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+        "rows": null
+      }
+    },
+    "annotations": {
+      "directory": "alerts_csv",
+      "reference_archive_sha256": "2bf1a81527a3fe15d92079a7834c9d77c5305546e15569657d2097d6294825c3",
+      "files": {
+        "fox": {
+          "path": "alerts_csv/fox_alerts.txt",
+          "sha256": "62a64013c665c42e2f1ad4f4c745e6e23990deec709b4bde467c28a0ed942de5",
+          "rows": 473104
+        },
+        "harrison": {
+          "path": "alerts_csv/harrison_alerts.txt",
+          "sha256": "51bf1419247aa7252518a0ca61540154de6c1f7931aa7cfeb4e3d6e76a2a6f3e",
+          "rows": 593948
+        },
+        "russellmitchell": {
+          "path": "alerts_csv/russellmitchell_alerts.txt",
+          "sha256": "633fd686667a166a56355bc5d6d902ccf81a74f5ef557793b1fcd9a9edacee19",
+          "rows": 45544
+        },
+        "santos": {
+          "path": "alerts_csv/santos_alerts.txt",
+          "sha256": "cce927fee9ae3109c68d7b2e72e4c8b8c2ee8594adb1da81b91dc08bcb139f4d",
+          "rows": 130779
+        },
+        "shaw": {
+          "path": "alerts_csv/shaw_alerts.txt",
+          "sha256": "7e8f68ee56b79a0174cd56afbb2c474443693ea2430516d7c0b745ba534f94ea",
+          "rows": 70782
+        },
+        "wardbeck": {
+          "path": "alerts_csv/wardbeck_alerts.txt",
+          "sha256": "e2413b345215627d2e053bfe78b04c96109f051a317c6d1fcd981720dcfd500d",
+          "rows": 91257
+        },
+        "wheeler": {
+          "path": "alerts_csv/wheeler_alerts.txt",
+          "sha256": "18f632ffddbee98cefcaab7bf66329e628fdfa79166a79d6c4858bc531265d5c",
+          "rows": 616161
+        },
+        "wilson": {
+          "path": "alerts_csv/wilson_alerts.txt",
+          "sha256": "5361cc462e5804313780ffc82c48f9b5fd59e47bf4230bac3c611d24d00b08cd",
+          "rows": 634246
+        }
+      }
+    }
+  }
+}

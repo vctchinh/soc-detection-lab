@@ -1,0 +1,73 @@
+{
+  "dataset": "unsw_nb15",
+  "datasets": "datasets.json",
+  "features": "features.json",
+  "seed": 42,
+  "threads": 1,
+  "group_contract": "pkt4",
+  "validation_folds": 5,
+  "version": "base-ai-v1",
+  "candidates": [
+    {
+      "id": "dummy",
+      "features": "protocol_only",
+      "model": "dummy",
+      "params": {
+        "strategy": "prior"
+      }
+    },
+    {
+      "id": "protocol_logistic",
+      "features": "protocol_only",
+      "model": "logistic",
+      "params": {
+        "class_weight": "balanced",
+        "max_iter": 350
+      }
+    },
+    {
+      "id": "full42_logistic",
+      "features": "full42",
+      "model": "logistic",
+      "params": {
+        "class_weight": "balanced",
+        "max_iter": 350
+      }
+    },
+    {
+      "id": "full42_random_forest",
+      "features": "full42",
+      "model": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "max_samples": 0.7,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "id": "flow6_logistic",
+      "features": "flow6",
+      "model": "logistic",
+      "params": {
+        "class_weight": "balanced",
+        "max_iter": 350
+      }
+    },
+    {
+      "id": "flow6_random_forest",
+      "features": "flow6",
+      "model": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "min_samples_split": 10,
+        "max_samples": 0.7,
+        "class_weight": "balanced_subsample"
+      }
+    }
+  ]
+}

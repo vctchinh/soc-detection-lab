@@ -4,6 +4,16 @@
 > Wazuh (HIDS/SIEM) phat hien va tuong quan mot chuoi tan cong hoan chinh,
 > anh xa chuan MITRE ATT&CK, truc quan hoa tren dashboard tu dung.
 
+## AIT Base AI V1
+
+Base AI V1 đã được clean retrain và đánh giá ở trạng thái **thử nghiệm offline**. Pipeline đọc trực tiếp annotation TXT từ AIT-ADS cho hai benchmark riêng: dự đoán nhóm phase theo nhãn thời gian và phân loại alert có annotation dương. Source, cấu hình và unit tests được chia sẻ bằng Git. Dataset được chia sẻ riêng, mỗi thành viên tự huấn luyện và lưu bundle tại `ml/artifacts/`.
+
+- [Cài đặt, chuẩn bị dữ liệu và tái tạo artifact](ml/README.md)
+- [Ổn định pipeline TXT](ml/reports/AIT_BASE_AI_V1_STABILIZATION_REPORT.md)
+- [Kết quả clean retrain](ml/reports/AIT_BASE_AI_V1_RETRAIN_REPORT.md)
+- [Đối chiếu tái lập với V1](ml/reports/AIT_BASE_AI_V1_REPRODUCIBILITY_REPORT.md)
+- [Checklist checkpoint GitHub](GITHUB_CHECKPOINT_REPORT.md)
+
 ## Kien truc
 ![Architecture](docs/screenshots/day6/soc-dashboard.png)
 - **Attacker:** Kali Linux (192.168.56.30)

@@ -1,0 +1,156 @@
+{
+  "version": "ait-base-ai-v1",
+  "dataset": "ait_ads_v1",
+  "datasets": "datasets.json",
+  "features": "features.json",
+  "seed": 1729,
+  "threads": 1,
+  "pilot_rows": 12000,
+  "train_rows": 32000,
+  "train_memory_mib": 1500,
+  "history": {
+    "keys": 256,
+    "per_key": 12000
+  },
+  "split": {
+    "train": [
+      "fox",
+      "russellmitchell",
+      "shaw",
+      "wardbeck",
+      "wheeler"
+    ],
+    "validation": [
+      "harrison"
+    ],
+    "test": [
+      "santos",
+      "wilson"
+    ]
+  },
+  "policies": {
+    "interval": {
+      "version": "ait-interval-phase-v1",
+      "groups": {
+        "network_service_recon": [
+          "network_scans",
+          "service_scans"
+        ],
+        "web_recon": [
+          "wpscan",
+          "dirb"
+        ],
+        "credential_activity": [
+          "cracking"
+        ],
+        "web_access_execution": [
+          "webshell",
+          "reverse_shell"
+        ],
+        "privilege_change": [
+          "privilege_escalation"
+        ],
+        "exfiltration_window": [
+          "dnsteal"
+        ]
+      }
+    },
+    "annotation": {
+      "version": "ait-event-annotation-v1",
+      "groups": {
+        "dirb": [
+          "dirb"
+        ],
+        "wpscan": [
+          "wpscan"
+        ],
+        "service_scan": [
+          "service_scan"
+        ],
+        "escalated_sudo_command": [
+          "escalated_sudo_command"
+        ]
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "dummy",
+      "features": "context",
+      "model": "dummy",
+      "params": {
+        "strategy": "prior"
+      }
+    },
+    {
+      "id": "rule_only",
+      "features": "rule_only",
+      "model": "logistic",
+      "params": {
+        "max_iter": 2000,
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "C": 0.2,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "context",
+      "features": "context",
+      "model": "logistic",
+      "params": {
+        "max_iter": 2000,
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "C": 0.2,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "rule_aware",
+      "features": "rule_aware",
+      "model": "logistic",
+      "params": {
+        "max_iter": 2000,
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "C": 0.2,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "context_behavior",
+      "features": "context_behavior",
+      "model": "logistic",
+      "params": {
+        "max_iter": 2000,
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "C": 0.2,
+        "tol": 0.001
+      }
+    },
+    {
+      "id": "rule_aware_behavior",
+      "features": "rule_aware_behavior",
+      "model": "logistic",
+      "params": {
+        "max_iter": 2000,
+        "solver": "lbfgs",
+        "class_weight": "balanced",
+        "C": 0.2,
+        "tol": 0.001
+      }
+    }
+  ],
+  "forest": {
+    "id": "random_forest",
+    "model": "random_forest",
+    "params": {
+      "n_estimators": 64,
+      "max_depth": 10,
+      "min_samples_leaf": 12,
+      "class_weight": "balanced_subsample"
+    }
+  }
+}

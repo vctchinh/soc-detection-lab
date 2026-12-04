@@ -1,34 +1,109 @@
-# Bi mat - TUYET DOI khong commit
+# Local secrets and private configuration
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+!*.example.env
+/.secrets/
+.netrc
 *.pem
 *.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.tfstate
+*.tfstate.*
+*.local.json
+*.local.yml
+*.local.yaml
+*.local.toml
+*.local.conf
+*.local.ini
+*.local.xml
+credentials.json
+credentials.local.*
+secrets.json
+secrets.yml
+secrets.yaml
 *_token*
 *password*
-.env
+/wordlists/pass*.txt
 
-# File nang / khong can thiet
+# Datasets, raw captures and telemetry
+/datasets/
+/raw/
+/snapshots/
+/logs/
+alerts.json
+alerts.json.*
+eve.json
+eve.json.*
+shadow-*.jsonl
+predictions*.jsonl
 *.pcap
+*.pcapng
 *.vmdk
 *.ova
 *.iso
 *.log
 
-# Rac he thong
+# Local ML runtime, caches and outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+coverage.xml
+htmlcov/
+/ml/artifacts/
+/ml/cache/
+/ml/outputs/
+/ml/runs/
+/ml/checkpoints/
+/ml/reports/generated/
+/ml/reports/pipeline-dry-run/
+/ml/reports/eve-schema-replay.json
+/artifacts/
+/runs/
+/checkpoints/
+/release-staging/
+models/
+*.joblib
+*.pkl
+*.pickle
+*.pckl
+*.skops
+*.onnx
+*.tflite
+*.safetensors
+*.pt
+*.pth
+*.h5
+*.keras
+*.ckpt
+*.npy
+*.npz
+*.parquet
+
+# Local and temporary files
+/.tmp/
+/tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
 .DS_Store
 Thumbs.db
-*~
-
-# Datasets — raw logs va snapshots khong push len Git
-datasets/raw/
-datasets/snapshots/
-datasets/processed/
-
-# Wordlists chua pass that
-wordlists/pass_full_88lines.txt
-wordlists/pass_r6_20lines.txt
-wordlists/pass_r7_30lines.txt
-wordlists/pass_r9_86lines.txt
-wordlists/pass_r10_10lines.txt
-wordlists/pass_r10_10lines.txt
-
-# Models
-models/
+*:Zone.Identifier

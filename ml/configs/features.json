@@ -1,0 +1,80 @@
+{
+  "version": "ait-wazuh-features-v1",
+  "sets": {
+    "context": [
+      "source",
+      "protocol",
+      "dst_port_bucket",
+      "app_protocol",
+      "http_method",
+      "http_status_family",
+      "has_network_tuple",
+      "has_http",
+      "has_dns"
+    ],
+    "rule_only": [
+      "rule_id",
+      "rule_level",
+      "rule_group_family",
+      "signature_id",
+      "signature_severity"
+    ],
+    "rule_aware": [
+      "source",
+      "protocol",
+      "dst_port_bucket",
+      "app_protocol",
+      "http_method",
+      "http_status_family",
+      "has_network_tuple",
+      "has_http",
+      "has_dns",
+      "rule_id",
+      "rule_level",
+      "rule_group_family",
+      "signature_id",
+      "signature_severity"
+    ],
+    "context_behavior": [
+      "source",
+      "protocol",
+      "dst_port_bucket",
+      "app_protocol",
+      "http_method",
+      "http_status_family",
+      "has_network_tuple",
+      "has_http",
+      "has_dns",
+      "prior_60s",
+      "prior_300s",
+      "distinct_families",
+      "previous_gap",
+      "burst",
+      "endpoint_diversity",
+      "cold"
+    ],
+    "rule_aware_behavior": [
+      "source",
+      "protocol",
+      "dst_port_bucket",
+      "app_protocol",
+      "http_method",
+      "http_status_family",
+      "has_network_tuple",
+      "has_http",
+      "has_dns",
+      "rule_id",
+      "rule_level",
+      "rule_group_family",
+      "signature_id",
+      "signature_severity",
+      "prior_60s",
+      "prior_300s",
+      "distinct_families",
+      "previous_gap",
+      "burst",
+      "endpoint_diversity",
+      "cold"
+    ]
+  }
+}
