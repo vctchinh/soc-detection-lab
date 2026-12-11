@@ -1,0 +1,43 @@
+services:
+  ai:
+    container_name: soc-local-ai
+    image: soc-local-ai:python-3.12.3
+    restart: unless-stopped
+    user: "${SIEM_UID:?run through soc_up.sh}:${SIEM_GID:?run through soc_up.sh}"
+    group_add: ["999"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    entrypoint: ["python", "-B", "-m", "siem_ml_v2.service.main", "--config", "/app/ml/deploy/lab/config.indexer.json"]
+    environment:
+      WAZUH_INDEXER_URL: https://wazuh.indexer:9200
+      WAZUH_INDEXER_CA: /run/siem-ai/certs/root-ca.pem
+      WAZUH_INDEXER_USER: ${WAZUH_INDEXER_USER:?missing Indexer user}
+      WAZUH_INDEXER_PASSWORD: ${WAZUH_INDEXER_PASSWORD:?missing Indexer password}
+    volumes:
+      - wazuh_logs:/wazuh-logs:ro
+      - ../../..:/app:ro
+      - ${SIEM_LAB_HOME:?run through soc_up.sh}/artifacts:/lab/artifacts:ro
+      - ${SIEM_LAB_HOME}/state-indexer:/lab/state
+      - ${SIEM_LAB_CERTS:?run through soc_up.sh}/root-ca.pem:/run/siem-ai/certs/root-ca.pem:ro
+    networks: [soc]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -B
+        - /app/ml/deploy/lab/health_indexer.py
+        - /lab/state/health.json
+      interval: 30s
+      start_period: 90s
+      timeout: 5s
+      retries: 3
+
+networks:
+  soc:
+    external: true
+    name: soc-local_default
+volumes:
+  wazuh_logs:
+    external: true
+    name: soc-local_wazuh_logs

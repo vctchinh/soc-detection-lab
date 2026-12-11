@@ -1,0 +1,92 @@
+{
+  "index_patterns": [
+    "wazuh-ai-incidents"
+  ],
+  "priority": 100,
+  "template": {
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "configuration": {
+          "type": "keyword"
+        },
+        "severity_max": {
+          "type": "integer"
+        },
+        "session_anomaly_max": {
+          "type": "double"
+        },
+        "src": {
+          "type": "keyword"
+        },
+        "hosts": {
+          "type": "keyword"
+        },
+        "families": {
+          "type": "keyword"
+        },
+        "rule_ids": {
+          "type": "keyword"
+        },
+        "model_version": {
+          "type": "keyword"
+        },
+        "protocol_sha256": {
+          "type": "keyword"
+        },
+        "ai": {
+          "dynamic": "strict",
+          "properties": {
+            "priority_key": {
+              "type": "long"
+            },
+            "priority_band": {
+              "type": "keyword"
+            }
+          }
+        },
+        "campaign_id": {
+          "type": "keyword"
+        },
+        "first_seen": {
+          "type": "date"
+        },
+        "last_seen": {
+          "type": "date"
+        },
+        "members": {
+          "type": "long"
+        },
+        "max_priority": {
+          "type": "double"
+        },
+        "max_anomaly": {
+          "type": "double"
+        },
+        "lane": {
+          "type": "keyword"
+        },
+        "top_reasons": {
+          "type": "object",
+          "properties": {
+            "feature": {
+              "type": "keyword"
+            },
+            "evidence": {
+              "type": "double"
+            }
+          }
+        },
+        "status": {
+          "type": "keyword"
+        },
+        "n_signals": {
+          "type": "integer"
+        },
+        "rule_severity": {
+          "type": "double"
+        }
+      }
+    }
+  }
+}

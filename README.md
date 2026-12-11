@@ -18,7 +18,8 @@ Base AI V1 đã được clean retrain và đánh giá ở trạng thái **thử
 ![Architecture](docs/screenshots/day6/soc-dashboard.png)
 - **Attacker:** Kali Linux (192.168.56.30)
 - **Victim:** Ubuntu 22.04 + Suricata + Wazuh agent (192.168.56.20)
-- **SIEM:** Wazuh manager/indexer/dashboard (Docker trong WSL2)
+- **SIEM:** Wazuh 4.14.11 (`soc-local` trên Docker Desktop / WSL2)
+- **Behavioral AI:** cấu hình G đọc alert của Manager và chấm ưu tiên theo phiên tác nhân.
 
 ## Tinh nang chinh
 - Phat hien da tang: recon -> port scan -> brute force -> account takeover
@@ -51,12 +52,12 @@ Base AI V1 đã được clean retrain và đánh giá ở trạng thái **thử
 
 
 
-## Trien khai lai
-Xem docs/architecture.md va docs/network-setup.md.
-1. Clone wazuh-docker (v4.9.0), chay single-node.
-2. Copy wazuh/rules/local_rules.xml vao manager, restart.
-3. Copy suricata/local.rules vao Victim.
-4. Import dashboards/soc-lab-dashboard.ndjson.
+## Triển khai lại
+
+1. Dùng Wazuh Docker single-node **4.14.11** trong `wazuh-docker/single-node` tính từ gốc repo. Project `soc-local` ghép `docker-compose.yml` và `compose.lab.yml`. Trong override, mount luật dùng đường dẫn `../../wazuh/rules/local_rules.xml`. `wazuh-docker/` chứa cấu hình local và được Git bỏ qua, cùng với `datasets/`.
+2. Bind mount `wazuh/rules/local_rules.xml` chỉ đọc vào Manager. Trên victim, Suricata đọc `suricata/local.rules` và agent gửi EVE cùng audit log tới `192.168.56.1:12514/tcp`. Cổng đăng ký agent là `12515/tcp`. NAT của victim phục vụ SSH quản trị qua `ubuntu-vm`.
+3. Giữ bundle G trong `~/siem-ai/artifacts`. Điền thông tin đăng nhập Indexer vào `~/siem-ai/env` quyền `0600`. Cài template và import dashboard AI qua HTTPS với CA của lab theo [hướng dẫn triển khai](ml/deploy/README_DEPLOY.md).
+4. Từ repo trong WSL, chạy `bash ml/deploy/lab/soc_up.sh`, `bash ml/deploy/lab/soc_status.sh` hoặc `bash ml/deploy/lab/soc_down.sh`. Xem [kiến trúc và cổng](docs/architecture.md), [báo cáo triển khai](ml/reports/DEPLOY_LAB_REPORT.md) và [checklist holdout](ml/deploy/lab/LAB_HOLDOUT_CHECKLIST.md).
 
 ## Bai hoc rut ra
 - Vi sao tach custom rule khoi ruleset goc (chuan doanh nghiep)

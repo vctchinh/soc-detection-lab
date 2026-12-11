@@ -1,0 +1,26 @@
+[Unit]
+Description=Wazuh Behavioral AI priority service
+After=network-online.target wazuh-manager.service
+Wants=network-online.target
+
+[Service]
+User=siem-ai
+Group=siem-ai
+SupplementaryGroups=wazuh
+WorkingDirectory=/opt/siem-ai
+EnvironmentFile=/etc/siem-ai/env
+Environment=PYTHONPATH=/opt/siem-ai/ml/src
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+ExecStart=/opt/siem-ai/runtime/bin/python -B -m siem_ml_v2.service.main --config /etc/siem-ai/config.json
+StateDirectory=siem-ai
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

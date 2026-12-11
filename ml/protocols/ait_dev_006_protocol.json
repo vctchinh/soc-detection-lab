@@ -1,0 +1,227 @@
+{
+  "protocol_id": "ait-dev-006",
+  "status": "frozen_before_execution",
+  "purpose": "Development evaluation of causal actor-session anomaly scoring on AIT-ADS Wazuh; reused-test, optimistic.",
+  "data": {
+    "dataset": "ait_ads_v1",
+    "scopes": [
+      "wazuh"
+    ],
+    "split": {
+      "train": [
+        "fox",
+        "russellmitchell",
+        "shaw",
+        "wardbeck",
+        "wheeler"
+      ],
+      "validation": [
+        "harrison"
+      ],
+      "test": [
+        "santos",
+        "wilson"
+      ]
+    },
+    "engine_per_scenario": true,
+    "dedup": "dedup_key within scenario",
+    "clock": "arrival order, monotone clock, no reorder",
+    "test_status": "reused-test, optimistic",
+    "final_holdout": "new lab runs"
+  },
+  "session": {
+    "key": [
+      "original_src",
+      "fallback_resolved_host"
+    ],
+    "gap_s": 1800,
+    "ttl_s": 3600,
+    "max_keys": 65536,
+    "set_cap": 256,
+    "missing_actor": "neutral zero vector and zero session anomaly",
+    "rate": "alerts / max(1 minute, elapsed minutes)",
+    "internal_networks": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16"
+    ],
+    "stage_map": {
+      "tcp": 0,
+      "udp": 0,
+      "icmp": 0,
+      "ipv6-icmp": 0,
+      "network_scan": 0,
+      "network_scans": 0,
+      "http": 1,
+      "web": 1,
+      "auth": 2,
+      "ssh": 2,
+      "pam": 2,
+      "sudo": 4
+    },
+    "execution": {
+      "stage": 3,
+      "families": [
+        "audit",
+        "other",
+        "system"
+      ],
+      "groups": [
+        "command_execution",
+        "execution",
+        "execve",
+        "process_creation",
+        "process_started"
+      ]
+    },
+    "features": "current-inclusive prefix; log1p on counts, entropy in bits, unknown stage neutral and skipped in transition counting"
+  },
+  "fit": {
+    "labels_used": false,
+    "features": [
+      "s_alerts",
+      "s_duration_min",
+      "s_rate_per_min",
+      "s_families",
+      "s_rule_keys",
+      "s_hosts",
+      "s_ports",
+      "s_family_entropy",
+      "s_family_switches",
+      "s_stage_max",
+      "s_stage_span",
+      "s_stage_ups",
+      "s_auth_fail_frac",
+      "s_novel_frac",
+      "s_max_rank5",
+      "s_burst",
+      "s_internal_targets"
+    ],
+    "sampler": {
+      "strata": [
+        "scenario",
+        "log2_alert_count",
+        "family_count",
+        "stage_max"
+      ],
+      "per_stratum": 20,
+      "cap": 40000,
+      "family_cap": 0.35,
+      "quota": "sqrt by retained family-count bucket population",
+      "seed": 1729,
+      "snapshots_per_session": 1,
+      "snapshot": "uniform among causal prefixes; offer when session closes"
+    },
+    "model": {
+      "type": "IsolationForest",
+      "n_estimators": 200,
+      "max_samples": 256,
+      "contamination": "auto",
+      "random_state": 1729,
+      "n_jobs": 1
+    }
+  },
+  "calibration": {
+    "scenario": "harrison",
+    "split": "validation",
+    "population": "label-free stratified actor-session prefixes of harrison",
+    "refit_on_test": false
+  },
+  "campaigns": {
+    "class": "OnlineCampaignizer",
+    "key": [
+      "src_or_none",
+      "host_or_none",
+      "family"
+    ],
+    "gap_s": 1800,
+    "critical_min_level": 12,
+    "session_aggregation": "max member session_anomaly"
+  },
+  "configs": {
+    "A": "ait-dev-005 A",
+    "B": "ait-dev-005 B/noisy_or",
+    "D": "ait-dev-005 D/noisy_or/basic; frozen model and scale",
+    "E": "max session_anomaly",
+    "F": "noisy_or(max severity, max session_anomaly)",
+    "G": "severity desc, session_anomaly desc, first_seen asc, campaign_id",
+    "H": "severity desc, max(session_anomaly, behavior_score) desc, first_seen asc, campaign_id"
+  },
+  "selection": {
+    "scenario": "harrison",
+    "candidates": [
+      "F",
+      "G",
+      "H"
+    ],
+    "workload_coverage": 0.8,
+    "relative_tolerance": 0.02,
+    "recall_at_k": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "tie_order": [
+      "G",
+      "H",
+      "F"
+    ],
+    "rule": "minimum Workload@80%; within 2% relative maximize mean Recall@K; remaining ties follow tie_order"
+  },
+  "test": {
+    "opened_once": true,
+    "score_seal_before_labels": true,
+    "report_all_configs": true
+  },
+  "metrics": {
+    "inherited": "ait-dev-005",
+    "recall_at_k": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "budget_fraction": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "workload_coverage": [
+      0.5,
+      0.8,
+      1
+    ],
+    "validation_diagnostic": "descriptive only; AUC per final session feature on harrison; positive if any member alert falls within a labeled window"
+  },
+  "comparisons": {
+    "primary": [
+      "selected vs A",
+      "selected vs B"
+    ],
+    "secondary": "E vs D",
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 1729,
+      "interval": 0.95,
+      "unit": "GT phase"
+    },
+    "claims_policy": {
+      "tag": "reused-test, optimistic",
+      "improvement_requires_positive_lower_bounds_against": [
+        "A",
+        "B"
+      ],
+      "at_each_k": [
+        50,
+        100
+      ],
+      "final_holdout": "new lab runs"
+    }
+  },
+  "resources": {
+    "rss_guard_gib": 4,
+    "single_thread": true,
+    "scratch": "Linux filesystem (AIT_SCRATCH or ~/.cache/siem-ml-scratch)"
+  }
+}

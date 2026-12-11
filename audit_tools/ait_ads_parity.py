@@ -123,8 +123,8 @@ def clock_probe(files, sample_size, clock_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ait", type=Path, default=Path("../datasets/public/AIT-ADS"))
-    parser.add_argument("--local", type=Path, default=Path("../datasets/raw"))
+    parser.add_argument("--ait", type=Path, default=Path("datasets/public/AIT-ADS"))
+    parser.add_argument("--local", type=Path, default=Path("datasets/raw"))
     parser.add_argument("--containers", action="store_true", help="profile composite field cardinality")
     parser.add_argument("--clock-probe", action="store_true", help="compare alert ID epoch prefixes to clocks")
     args = parser.parse_args()

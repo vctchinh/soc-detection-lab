@@ -1,0 +1,115 @@
+{
+  "protocol_id": "ait-dev-005",
+  "status": "frozen_before_execution",
+  "purpose": "Development evaluation of unsupervised behavioral alert prioritization on AIT-ADS (Wazuh-only). Not a holdout result.",
+  "data": {
+    "dataset": "ait_ads_v1",
+    "scopes": ["wazuh"],
+    "split": {
+      "train": ["fox", "russellmitchell", "shaw", "wardbeck", "wheeler"],
+      "validation": ["harrison"],
+      "test": ["santos", "wilson"]
+    },
+    "engine_per_scenario": true,
+    "dedup": "dedup_key within scenario",
+    "test_status": "development_evaluation_previously_observed",
+    "final_holdout": "new lab runs (not part of this protocol)"
+  },
+  "engine": {
+    "module": "siem_ml_v2.behavior.engine.BehaviorEngine",
+    "internal_networks": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"],
+    "time_policy": "arrival order, monotone clock, reorder buffer 0 s",
+    "constants": "as implemented at code hash recorded in run manifest; no change after freeze"
+  },
+  "fit": {
+    "labels_used": false,
+    "sampler": {
+      "class": "StratifiedReservoir",
+      "strata": ["scenario", "host_status", "direction", "family", "hour_bucket"],
+      "per_stratum": 20,
+      "cap": 40000,
+      "family_cap": 0.35,
+      "family_quota": "sqrt",
+      "seed": 1729
+    },
+    "model": {
+      "type": "IsolationForest",
+      "n_estimators": 200,
+      "max_samples": 256,
+      "contamination": "auto",
+      "random_state": 1729,
+      "n_jobs": 1
+    },
+    "feature_sets": ["basic", "basic+ext", "basic+ext+conf"],
+    "excluded_from_model_input": ["rule_level", "ip", "agent_id", "rule_id", "signature", "run_id", "timestamp", "ground_truth"]
+  },
+  "calibration": {
+    "split": "validation",
+    "scenario": "harrison",
+    "population": "StratifiedReservoir sample of harrison, per_stratum 20, family_cap 0.35, label-free",
+    "refit_on_test": false
+  },
+  "campaigns": {
+    "class": "OnlineCampaignizer",
+    "key": ["src_or_none", "host_or_none", "family"],
+    "gap_s": 1800,
+    "shared_by_all_configs": true
+  },
+  "configs": {
+    "A": "rule_severity",
+    "B": "fuse(rule_severity, behavior_score)",
+    "C": "anomaly_score (no rule level)",
+    "D": "fuse(rule_severity, anomaly_score)",
+    "critical_lane": "rule level >= 12 reviewed first and counted in workload",
+    "rank_key": "critical lane, priority desc, raw tie-break, n_signals desc, severity desc, first_seen asc, campaign_id"
+  },
+  "selection": {
+    "on": "harrison",
+    "decides": ["feature_set for C and D", "fusion for B and D"],
+    "candidates": {
+      "feature_set": ["basic", "basic+ext", "basic+ext+conf"],
+      "fusion_deployable": ["noisy_or"],
+      "fusion_reported_only": ["rank_fusion"]
+    },
+    "rule": [
+      "1. Among D candidates with fusion noisy_or, minimize Workload@80% coverage (campaigns reviewed incl. critical lane).",
+      "2. If within 2% relative of the best: maximize mean Recall at K in {10,20,50,100}.",
+      "3. If still tied: prefer the simpler feature set (basic < basic+ext < basic+ext+conf).",
+      "4. C uses the same feature set as the selected D. B uses noisy_or.",
+      "5. rank_fusion variants are scored and reported but never selected (not realtime-compatible)."
+    ],
+    "frozen_artifact": "selection.json written exclusively and hashed BEFORE any test alert is read"
+  },
+  "test": {
+    "opened_once": true,
+    "scored_configs": ["A", "B (selected)", "C (selected feature set)", "D (selected)"],
+    "also_reported": "all non-selected variants, labelled non-selected"
+  },
+  "metrics": {
+    "siem_coverage": "phases with >= 1 Wazuh alert / GT phases (identical for all configs)",
+    "recall_at_K": [10, 20, 50, 100],
+    "recall_at_budget_fraction": [0.01, 0.05, 0.10],
+    "workload_at_coverage": [0.5, 0.8, 1.0],
+    "detection_rate_at_budget": "detected phases (a reviewed campaign contains a phase alert) / phases with alerts, at each budget",
+    "fpr_at_budget": "windows (host, 60 s) outside attack windows containing >= 1 alert; FP if any alert of the window is in a reviewed campaign; FPR = FP/(FP+TN); outside windows are unannotated, not verified benign",
+    "alert_reduction": "1 - reviewed campaigns / alerts, at each budget",
+    "time_to_review_s": "per phase: first alert time of the phase inside the review budget minus phase start (offline replay time)",
+    "processing_latency_ms": "per alert engine+features+score p50/p95/p99 (offline)",
+    "reporting": "per test scenario and pooled; denominators always shown"
+  },
+  "comparisons": {
+    "primary": "D vs B (contribution of machine learning beyond behavioral heuristics)",
+    "secondary": ["D vs A", "C vs A", "B vs A"],
+    "uncertainty": "bootstrap over GT phases (2000 resamples, seed 1729), 95% percentile interval; descriptive, no significance claims"
+  },
+  "claims_policy": [
+    "Report results as development evaluation on AIT-ADS, not as lab or production performance.",
+    "Do not claim improvement unless the bootstrap interval of the difference excludes 0; otherwise state 'no demonstrated difference'.",
+    "Phases without Wazuh alerts are limitations of the SIEM input, not misses of the AI."
+  ],
+  "resources": {
+    "scratch": "Linux filesystem (AIT_SCRATCH or ~/.cache/siem-ml-scratch)",
+    "rss_guard_gib": 4,
+    "single_thread": true
+  }
+}

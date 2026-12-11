@@ -161,7 +161,7 @@
 
   <!-- Rule 100204: Shell spawn kèm theo outbound network (correlation) -->
   <rule id="100204" level="15" timeframe="120" frequency="2">
-    <if_matched_sid>100103</if_matched_sid>
+    <if_matched_sid>100203</if_matched_sid>
     <same_field>audit.ppid</same_field>
     <description>T1059.004+T1102 - Repeated non-interactive shell from same parent (C2 command loop)</description>
     <mitre>

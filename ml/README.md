@@ -21,14 +21,14 @@ python3.12 -m venv .venv
 
 ## Chuẩn bị dữ liệu
 
-Nhận dataset qua kênh chia sẻ của nhóm và đặt bên cạnh repository theo cấu trúc sau. Giữ nguyên tám tệp annotation TXT đã giải nén. Loader xác minh byte của cả bộ dữ liệu trước khi tạo cache. Nếu dataset ở vị trí khác, đặt biến `root` trong ví dụ theo vị trí đó và truyền `--data-root` cho `prepare` và `dry-run`.
+Nhận dataset qua kênh chia sẻ của nhóm và đặt trong thư mục `datasets/` ở gốc repository theo cấu trúc sau. Giữ nguyên tám tệp annotation TXT đã giải nén. Loader xác minh byte của cả bộ dữ liệu trước khi tạo cache. Nếu dataset ở vị trí khác, đặt biến `root` trong ví dụ theo vị trí đó và truyền `--data-root` cho `prepare` và `dry-run`.
 
 ```text
-../datasets/public/AIT-ADS/
+datasets/public/AIT-ADS/
 ├── ait_ads/          # 16 file JSONL nguyên bản
 ├── labels.csv
 └── alerts_csv/       # 8 tệp <scenario>_alerts.txt nguyên bản
-../datasets/raw/     # Capture Wazuh của thành viên, dùng cho shadow replay
+datasets/raw/     # Capture Wazuh của thành viên, dùng cho shadow replay
 ```
 
 AIT Alert Data Set v1 do Max Landauer, Florian Skopik và Markus Wurzenberger công bố theo CC BY 4.0. Các TXT annotation khớp byte với các member trong ZIP tham chiếu của tác giả ở commit `ce927ddaeaa674f6909e1de676fa7dc293e393bd`, SHA-256 `2bf1a81527a3fe15d92079a7834c9d77c5305546e15569657d2097d6294825c3`. Registry `ml/configs/datasets.json` khóa SHA-256 của 25 tệp đầu vào. Giữ nguyên bytes của file khi chia sẻ, bao gồm line endings. [Dataset, Zenodo DOI 10.5281/zenodo.8263181](https://zenodo.org/records/8263181), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [archive annotation đã ghim](https://github.com/ait-aecid/alert-data-set/blob/ce927ddaeaa674f6909e1de676fa7dc293e393bd/alerts_csv/alerts_csv.zip).
@@ -44,7 +44,7 @@ export PYTHONPATH=ml/src
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 py=.venv/bin/python
 work=ml/artifacts/work
-root=../datasets/public/AIT-ADS
+root=datasets/public/AIT-ADS
 cache="$work/ait-cache-v1-txt"
 plan="$work/plan-txt-next"
 mkdir -p "$work"
@@ -69,7 +69,7 @@ for policy in interval annotation; do
   "$py" -B -m siem_ml.cli verify-reload "$bundle" --cache "$cache" --out "$run/reload.json" \
     --trust-local-artifact
   # Chỉ chạy khi có dữ liệu local Wazuh.
-  # "$py" -B -m siem_ml.cli shadow-replay "$bundle" --input ../datasets/raw \
+  # "$py" -B -m siem_ml.cli shadow-replay "$bundle" --input datasets/raw \
   #   --out "$work/shadow-$policy-next.jsonl" --stats "$run/shadow.json" --trust-local-artifact
 done
 ```

@@ -1,0 +1,17 @@
+Dec  9 13:00:00 fixture sshd[4000]: Failed password for invalid user fixture-user from 192.0.2.30 port 40000 ssh2
+Dec  9 13:00:01 fixture sshd[4001]: Failed password for invalid user fixture-user from 192.0.2.30 port 40001 ssh2
+Dec  9 13:00:02 fixture sshd[4002]: Failed password for invalid user fixture-user from 192.0.2.30 port 40002 ssh2
+Dec  9 13:00:03 fixture sshd[4003]: Failed password for invalid user fixture-user from 192.0.2.30 port 40003 ssh2
+Dec  9 13:00:04 fixture sshd[4004]: Failed password for invalid user fixture-user from 192.0.2.30 port 40004 ssh2
+Dec  9 13:00:05 fixture sshd[4005]: Failed password for invalid user fixture-user from 192.0.2.30 port 40005 ssh2
+Dec  9 13:00:06 fixture sshd[4006]: Failed password for invalid user fixture-user from 192.0.2.30 port 40006 ssh2
+Dec  9 13:00:07 fixture sshd[4007]: Failed password for invalid user fixture-user from 192.0.2.30 port 40007 ssh2
+Dec  9 13:00:08 fixture sshd[4008]: Failed password for invalid user fixture-user from 192.0.2.30 port 40008 ssh2
+Dec  9 13:00:09 fixture sshd[4009]: Failed password for invalid user fixture-user from 192.0.2.30 port 40009 ssh2
+Dec  9 13:00:10 fixture sshd[4010]: Failed password for invalid user fixture-user from 192.0.2.30 port 40010 ssh2
+Dec  9 13:00:11 fixture sshd[4011]: Failed password for invalid user fixture-user from 192.0.2.30 port 40011 ssh2
+Dec  9 13:00:12 fixture sshd[4012]: Failed password for invalid user fixture-user from 192.0.2.30 port 40012 ssh2
+Dec  9 13:00:13 fixture sshd[4013]: Failed password for invalid user fixture-user from 192.0.2.30 port 40013 ssh2
+Dec  9 13:00:14 fixture sshd[4014]: Failed password for invalid user fixture-user from 192.0.2.30 port 40014 ssh2
+Dec  9 13:00:15 fixture sshd[4015]: Failed password for invalid user fixture-user from 192.0.2.30 port 40015 ssh2
+Dec  9 13:00:20 fixture sshd[4079]: Accepted password for fixture-user from 192.0.2.30 port 40100 ssh2

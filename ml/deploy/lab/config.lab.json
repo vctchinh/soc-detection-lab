@@ -1,0 +1,15 @@
+{
+  "configuration": "G",
+  "namespace": "soc-lab-wazuh-01",
+  "alerts": "/wazuh-logs/alerts/alerts.json",
+  "selection": "/lab/artifacts/selection.json",
+  "scratch_dir": "/lab/state",
+  "sink": "file",
+  "sink_dir": "/lab/preview",
+  "health": "/lab/state/health.json",
+  "metrics": "/lab/state/final-metrics.json",
+  "batch_size": 48,
+  "flush_interval_s": 0.05,
+  "health_interval_s": 30,
+  "max_delay_s": 0
+}

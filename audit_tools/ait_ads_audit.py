@@ -577,8 +577,8 @@ def recheck_suricata_joins(root, scenarios):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ait", type=Path, default=Path("../datasets/public/AIT-ADS"))
-    parser.add_argument("--local", type=Path, default=Path("../datasets/raw"))
+    parser.add_argument("--ait", type=Path, default=Path("datasets/public/AIT-ADS"))
+    parser.add_argument("--local", type=Path, default=Path("datasets/raw"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--suricata-recheck", action="store_true", help="recompute canonical and Suricata joins")
     mode.add_argument("--suricata-joins", action="store_true", help="recompute only Suricata joins")

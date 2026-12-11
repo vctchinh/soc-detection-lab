@@ -74,7 +74,7 @@ def inventory(a):
             else:
                 parent = item['prefix_from'] or '—'
                 status = f'prefix {parent}, {item["prefix_bytes"]:,} B; khớp raw cùng run {item["match_same_raw_run"]:,} dòng'
-            rows.append((c(f'../datasets/{group}/{key}'), fmt, f'{item["bytes"]:,}', f'{stats.get("records", 0):,}', source,
+            rows.append((c(f'datasets/{group}/{key}'), fmt, f'{item["bytes"]:,}', f'{stats.get("records", 0):,}', source,
                          when, f'{status}, `{item["sha256"][:12]}`'))
         lines.append(tab(['Path', 'Format', 'Bytes', 'Records', 'Source', 'Time range UTC', 'Status / SHA-256 prefix'], rows))
     return '\n\n'.join(lines)
@@ -495,8 +495,8 @@ def assemble(a, b, arrays):
              'Sandbox ban đầu báo `bwrap: loopback` và các lệnh shell cần quyền escalation. '
              'Đọc ảnh Threat Hunting qua trình xem ảnh cục bộ. Không xuất log gốc khỏi máy.')
     handoff = {
-        'dataset_paths': ['../datasets/raw/<run>/{eve.json,alerts.json,run.json,ground_truth.csv,SHA256SUMS}',
-                          '../datasets/snapshots/<capture>/{eve.snapshot.jsonl,alerts.snapshot.jsonl}'],
+        'dataset_paths': ['datasets/raw/<run>/{eve.json,alerts.json,run.json,ground_truth.csv,SHA256SUMS}',
+                          'datasets/snapshots/<capture>/{eve.snapshot.jsonl,alerts.snapshot.jsonl}'],
         'record_counts': {'raw_eve': eve_n, 'raw_wazuh': wazuh_n, 'episode': 20, 'snapshot_eve_physical': physical_eve,
                           'snapshot_wazuh_physical': physical_wazuh},
         'sample_unit': {'ground_truth': 'episode', 'triage': 'Wazuh alert hoặc incident group', 'network': 'emitted EVE flow'},

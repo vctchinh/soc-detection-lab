@@ -84,19 +84,19 @@ def many(d):
 def inventory(d):
     p = d['public']
     m = d['metadata']
-    rows = [(f'`../datasets/public/UNSW/{p[s]["file"]}`', 'CSV UTF-8 BOM', f(p[s]['bytes']), f(p[s]['n']), 45,
+    rows = [(f'`datasets/public/UNSW/{p[s]["file"]}`', 'CSV UTF-8 BOM', f(p[s]['bytes']), f(p[s]['n']), 45,
              'UNSW public, ' + ('Train*' if s == T else 'Test*'), 'UNKNOWN', csum(p[s])) for s in (T, E)]
-    rows.append(('`../datasets/public/UNSW/NUSW-NB15_features.csv`', 'CSV CP1252', f(m['bytes']), m['n'], len(m['columns']),
+    rows.append(('`datasets/public/UNSW/NUSW-NB15_features.csv`', 'CSV CP1252', f(m['bytes']), m['n'], len(m['columns']),
                  'UNSW public, feature metadata', '—', csum(m)))
     raw_n = {stem: sum(x['n'] for kind, x in d['local']['coverage'].items()
                       if kind.startswith('wazuh/') == (stem == 'alerts')) for stem in ('eve', 'alerts')}
     for stem, source, size in [('eve', 'Suricata raw', 89899444), ('alerts', 'Wazuh raw', 1268173)]:
-        rows.append((f'`../datasets/raw/<run>/{stem}.json`', 'JSONL (20 tệp)', f(size), f(raw_n[stem]),
+        rows.append((f'`datasets/raw/<run>/{stem}.json`', 'JSONL (20 tệp)', f(size), f(raw_n[stem]),
                      'Nested', source, '19/11/2026 UTC', 'Đọc lại; SHA từng file ở audit trước'))
-    rows.append(('`../datasets/raw/<run>/{run.json,ground_truth.csv,SHA256SUMS}`', 'JSON/CSV/text',
+    rows.append(('`datasets/raw/<run>/{run.json,ground_truth.csv,SHA256SUMS}`', 'JSON/CSV/text',
                  '9,324 + 4,261 + 6,220', '20 manifest run / 20 episode / 80 checksum', 'Theo metadata', 'Lab',
                  '19/11/2026 UTC', 'Run manifest đọc lại; nhãn/checksum từ audit trước'))
-    rows.append(('`../datasets/snapshots/`', 'JSONL', 'Xem audit trước', '—', '—', 'Lịch sử tích lũy', '—', 'Không đọc trong audit bổ sung'))
+    rows.append(('`datasets/snapshots/`', 'JSONL', 'Xem audit trước', '—', '—', 'Lịch sử tích lũy', '—', 'Không đọc trong audit bổ sung'))
     return table(['Path', 'Format', 'Bytes', 'Số record', 'Cột', 'Nguồn/vai trò', 'Time range', 'SHA-256 / trạng thái'], rows)
 
 
@@ -407,7 +407,7 @@ def repro(d):
     return '''Lệnh chạy từ thư mục gốc repo. JSON tổng hợp lưu tại `/tmp`. Các tệp công khai và log gốc chỉ đọc. SHA-256 của báo cáo trước, kiểm lại trước/sau, là `986320bc7b5f89078ec9b96d01dcfeb6282a32e722770c3c0d61c353adcac259`.
 
 ```bash
-sha256sum DATASET_AUDIT_SIEM.md ../datasets/public/UNSW/*
+sha256sum DATASET_AUDIT_SIEM.md datasets/public/UNSW/*
 free -b
 df -B1 . /tmp
 /usr/bin/time -v python3 -B audit_tools/unsw_audit.py ../datasets > /tmp/unsw_nb15_audit.json
@@ -421,8 +421,8 @@ Main đọc 257.673 dòng public mỗi pass, 49 mục từ metadata, 20 `run.jso
 def handoff(d, extra):
     p, sc = d['public'],d['scopes']
     cfg = {
-        'dataset_paths': [f'../datasets/public/UNSW/{LARGE}', f'../datasets/public/UNSW/{SMALL}',
-                          '../datasets/public/UNSW/NUSW-NB15_features.csv', '../datasets/raw/<run>/{eve.json,alerts.json,run.json,ground_truth.csv}'],
+        'dataset_paths': [f'datasets/public/UNSW/{LARGE}', f'datasets/public/UNSW/{SMALL}',
+                          'datasets/public/UNSW/NUSW-NB15_features.csv', 'datasets/raw/<run>/{eve.json,alerts.json,run.json,ground_truth.csv}'],
         'record_counts': {'Train*_inferred':p[T]['n'],'Test*_inferred':p[E]['n'], 'local_raw_flow':sc['local_all']['n'],
                           'local_R102_flow':sc['local_R102']['n'],'local_raw_wazuh':934,'local_episode':20},
         'sample_unit': {'public':'exported bidirectional flow/connection', 'local':'emitted EVE flow; Wazuh is alert'},

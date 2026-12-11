@@ -7,6 +7,7 @@
 !.env.template
 !*.example.env
 /.secrets/
+/wazuh-docker/
 .netrc
 *.pem
 *.key
@@ -96,6 +97,7 @@ models/
 *.parquet
 
 # Local and temporary files
+/YeuCau/
 /.tmp/
 /tmp/
 *.tmp

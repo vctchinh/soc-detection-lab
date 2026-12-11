@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOC Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/vendor/chart.umd.min.js"></script>
+  <script defer src="/static/realtime.js"></script>
+  <script defer src="/static/insights.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div id="login-view" class="login-shell" hidden>
+    <main class="login-card">
+      <div class="brand login-brand"><span class="brand-mark" aria-hidden="true">S</span><span>SOC Console</span></div>
+      <h1>Đăng nhập</h1>
+      <form id="login-form">
+        <label>Tên đăng nhập<input name="user" autocomplete="username" required maxlength="128"></label>
+        <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required maxlength="512"></label>
+        <button class="primary" type="submit">Đăng nhập</button>
+      </form>
+      <p id="login-error" class="error" role="alert" hidden></p>
+    </main>
+  </div>
+
+  <div id="console" class="layout" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#incidents"><span class="brand-mark" aria-hidden="true">S</span><span>SOC Console</span></a>
+      <nav aria-label="Điều hướng">
+        <a href="#overview">Tổng quan</a>
+        <a href="#incidents">Hàng đợi AI</a>
+        <a href="#actors">Tác nhân</a>
+        <a href="#metrics">Chỉ số triage</a>
+        <a href="#alerts">Tìm alert</a>
+        <a href="#agents">Agent</a>
+        <a href="#rules">Luật &amp; MITRE</a>
+        <a href="#holdout">Holdout lab</a>
+      </nav>
+      <div class="account">
+        <span id="account"></span>
+        <button id="logout" type="button">Đăng xuất</button>
+      </div>
+    </aside>
+    <main class="workspace">
+      <div id="alerts-banner" class="alerts-banner" role="status" hidden></div>
+      <header class="page-head">
+        <div><h1 id="title" tabindex="-1"></h1><p id="subtitle" class="muted"></p></div>
+      </header>
+      <p id="error" class="error" role="alert" hidden></p>
+      <section id="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <noscript>Cần bật JavaScript để dùng SOC Console.</noscript>
+</body>
+</html>

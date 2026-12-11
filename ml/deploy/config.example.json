@@ -1,0 +1,16 @@
+{
+  "configuration": "G",
+  "namespace": "wazuh-manager-01",
+  "alerts": "/var/ossec/logs/alerts/alerts.json",
+  "selection": "/etc/siem-ai/artifacts/selection.json",
+  "scratch_dir": "/var/lib/siem-ai",
+  "sink": "indexer",
+  "sink_dir": "/var/lib/siem-ai/preview",
+  "batch_size": 48,
+  "flush_interval_s": 0.05,
+  "max_delay_s": 0,
+  "http_timeout_s": 5,
+  "health": "/var/lib/siem-ai/health.json",
+  "health_interval_s": 30,
+  "backlog_warning": 10000
+}

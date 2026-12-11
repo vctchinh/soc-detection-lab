@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-09T13:00:00.000000+0000","event_type":"alert","src_ip":"192.0.2.30","dest_ip":"192.0.2.20","proto":"TCP","alert":{"action":"allowed","signature_id":9100002,"signature":"BEHAVIOR-C2 Drive REST API polling beacon candidate","category":"","severity":3}}

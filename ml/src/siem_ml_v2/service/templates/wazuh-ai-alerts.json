@@ -1,0 +1,146 @@
+{
+  "index_patterns": [
+    "wazuh-ai-alerts-*"
+  ],
+  "priority": 100,
+  "template": {
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "configuration": {
+          "type": "keyword"
+        },
+        "severity": {
+          "type": "integer"
+        },
+        "session_anomaly": {
+          "type": "double"
+        },
+        "protocol_sha256": {
+          "type": "keyword"
+        },
+        "ai": {
+          "dynamic": "strict",
+          "properties": {
+            "priority_band": {
+              "type": "keyword"
+            },
+            "reasons_available": {
+              "type": "boolean"
+            },
+            "reasons": {
+              "dynamic": "strict",
+              "properties": {
+                "feature": {
+                  "type": "keyword"
+                },
+                "percentile": {
+                  "type": "double"
+                },
+                "value": {
+                  "type": "double"
+                }
+              }
+            },
+            "session_features": {
+              "dynamic": "strict",
+              "properties": {
+                "s_families": {
+                  "type": "double"
+                },
+                "s_ports": {
+                  "type": "double"
+                },
+                "s_stage_max": {
+                  "type": "double"
+                },
+                "s_burst": {
+                  "type": "double"
+                },
+                "s_max_rank5": {
+                  "type": "double"
+                }
+              }
+            }
+          }
+        },
+        "alert_id": {
+          "type": "keyword"
+        },
+        "@timestamp": {
+          "type": "date"
+        },
+        "rule_severity": {
+          "type": "double"
+        },
+        "anomaly_score": {
+          "type": "double"
+        },
+        "behavior_score": {
+          "type": "double"
+        },
+        "investigation_priority": {
+          "type": "double"
+        },
+        "config": {
+          "type": "keyword"
+        },
+        "campaign_id": {
+          "type": "keyword"
+        },
+        "reasons": {
+          "type": "object",
+          "properties": {
+            "feature": {
+              "type": "keyword"
+            },
+            "evidence": {
+              "type": "double"
+            }
+          }
+        },
+        "history_confidence": {
+          "properties": {
+            "host": {
+              "type": "double"
+            },
+            "src": {
+              "type": "double"
+            }
+          }
+        },
+        "entity_status": {
+          "properties": {
+            "host": {
+              "type": "keyword"
+            },
+            "src": {
+              "type": "keyword"
+            },
+            "pair": {
+              "type": "keyword"
+            }
+          }
+        },
+        "late": {
+          "type": "boolean"
+        },
+        "model_version": {
+          "type": "keyword"
+        },
+        "engine_version": {
+          "type": "keyword"
+        },
+        "scored_at": {
+          "type": "date"
+        },
+        "n_signals": {
+          "type": "integer"
+        },
+        "lane": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}

@@ -119,7 +119,7 @@ def inspect_keys(stream):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    parser.add_argument("--ait", type=Path, default=Path("../datasets/public/AIT-ADS"))
+    parser.add_argument("--ait", type=Path, default=Path("datasets/public/AIT-ADS"))
     parser.add_argument("--archive-keys", action="store_true", help="profile repeated alignment tuples")
     args = parser.parse_args()
     result = {}

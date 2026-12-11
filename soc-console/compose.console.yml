@@ -1,0 +1,64 @@
+name: soc-console
+
+services:
+  console:
+    build:
+      context: ..
+      dockerfile: soc-console/Dockerfile
+    ports:
+      - "127.0.0.1:18080:8080"
+    user: "${SOC_UID:-1000}:${SOC_GID:-1000}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    env_file:
+      - path: ${HOME}/soc-console/env
+        format: raw
+    environment:
+      WAZUH_INDEXER_CA: /run/soc/indexer-ca.pem
+      SOC_AI_HEALTH: /run/soc/ai/health.json
+      SOC_MANAGER_CA: /run/soc/tls/manager-ca.pem
+      SOC_TRIAGE_DB: /data/triage.db
+    volumes:
+      - type: bind
+        source: ${SOC_INDEXER_CA_FILE:-../wazuh-docker/single-node/config/wazuh_indexer_ssl_certs/root-ca.pem}
+        target: /run/soc/indexer-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${SOC_AI_STATE_DIR:-${HOME}/siem-ai/state-indexer}
+        target: /run/soc/ai
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOME}/soc-console/tls/server.key
+        target: /run/soc/tls/server.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOME}/soc-console/tls/server.crt
+        target: /run/soc/tls/server.crt
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOME}/soc-console/tls/manager-ca.pem
+        target: /run/soc/tls/manager-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOME}/soc-console/data
+        target: /data
+        bind:
+          create_host_path: false
+    networks: [lab]
+
+networks:
+  lab:
+    external: true
+    name: soc-local_default

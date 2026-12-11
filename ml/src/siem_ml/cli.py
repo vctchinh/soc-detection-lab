@@ -18,7 +18,7 @@ def parser():
         cmd.add_argument("--config", type=Path, default=Path("ml/configs/training.json"))
         cmd.add_argument("--cache", type=Path, default=default_cache)
         if name in {"prepare", "dry-run"}:
-            cmd.add_argument("--data-root", type=Path, default=Path("../datasets/public/AIT-ADS"))
+            cmd.add_argument("--data-root", type=Path, default=Path("datasets/public/AIT-ADS"))
         if name in {"dry-run", "pilot"}:
             cmd.add_argument("--out", required=True, type=Path)
         if name in {"pilot", "train", "retrain"}:
@@ -48,7 +48,7 @@ def parser():
             cmd.add_argument("--stats", required=True, type=Path)
     cmd = sub.add_parser("schema-replay")
     cmd.add_argument("--config", type=Path, default=Path("ml/configs/training.json"))
-    cmd.add_argument("--input", type=Path, default=Path("../datasets/raw"))
+    cmd.add_argument("--input", type=Path, default=Path("datasets/raw"))
     cmd.add_argument("--out", type=Path, required=True)
     cmd = sub.add_parser("compare")
     cmd.add_argument("left", type=Path)
