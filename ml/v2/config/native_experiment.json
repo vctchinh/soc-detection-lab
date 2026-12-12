@@ -1,0 +1,31 @@
+{
+  "version": "wazuh-general-native-20261209",
+  "guard_seconds": 300,
+  "pool": ["ssh", "host_authentication", "host_session", "privileged"],
+  "experimental_gate": {
+    "rows_per_role": 256,
+    "family_rows_per_role": 16,
+    "minimum_fit_acquisitions": 2,
+    "minimum_calibration_acquisitions": 1,
+    "minimum_distinct_context_vectors": 100,
+    "minimum_variable_context_columns": 4,
+    "minimum_additional_history_columns": 3,
+    "minimum_observers": 3,
+    "minimum_hour_bins": 3,
+    "minimum_rows_per_hour_bin": 20
+  },
+  "calibration_gate": {
+    "minimum_distinct_raw_scores": 50,
+    "maximum_tie_fraction": 0.2
+  },
+  "shadow_gate": {
+    "minimum_local_family_witnesses": 5,
+    "maximum_out_of_reference_row_fraction": 0.25,
+    "maximum_saturation_fraction": 0.25,
+    "maximum_calibration_to_local_family_median_gap": 0.25,
+    "maximum_calibration_family_median_spread": 0.25,
+    "minimum_shared_rows_for_history_preference": 30,
+    "minimum_history_shift_reduction": 0.1
+  },
+  "production": "existing production admission is independent; only experimental shadow is in scope"
+}

@@ -1,0 +1,18 @@
+{
+  "version": "network-domain-remediation-20261209",
+  "input": "Wazuh Manager Suricata alert envelope",
+  "candidates": {
+    "N-A0": {"mode": "context", "drop": []},
+    "N-A0H": {"mode": "context_history", "drop": []},
+    "N-A1": {"mode": "context", "drop": ["wrapper"]},
+    "N-A2": {"mode": "context_history", "drop": ["wrapper"]},
+    "N-A3": {"mode": "context_history", "drop": ["wrapper", "rule_history"]}
+  },
+  "seed": 42,
+  "stability_seed": 314,
+  "saturation": 0.99,
+  "top_k": 20,
+  "diagnostic_only": ["historical_snapshot_rows_previously_identified_outside_955", "published_pilot"],
+  "selection": "Report all candidates. No feature, threshold or hyperparameter changes after retrospective replay. Independent new local evidence is required for model choice.",
+  "diagnosis": "Count outside min/max on all columns including constants, fit plus calibration. Also report generalized gate measure on variable columns and protocol-conditioned ranges."
+}

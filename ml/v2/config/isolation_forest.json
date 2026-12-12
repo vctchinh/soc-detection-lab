@@ -1,0 +1,23 @@
+{
+  "version": "ssh-if-pilot-1",
+  "estimator": {
+    "n_estimators": 100,
+    "max_samples": "auto",
+    "contamination": "auto",
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "hybrid": {"anomaly_weight": 0.7, "severity_weight": 0.3, "max_wazuh_level": 16},
+  "gate": {
+    "min_fit_groups": 2,
+    "min_calibration_groups": 1,
+    "min_fit_rows": 32,
+    "min_calibration_rows": 12,
+    "min_fit_entities": 3,
+    "min_variable_features": 2,
+    "max_rows_per_role": 20000,
+    "max_source_bytes": 67108864,
+    "min_available_mib": 768,
+    "min_disk_mib": 128
+  }
+}

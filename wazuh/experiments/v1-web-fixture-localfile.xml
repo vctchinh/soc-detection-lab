@@ -1,0 +1,6 @@
+<!-- Add this opt-in fragment inside the lab agent's ossec_config element. -->
+<localfile>
+  <location>/home/vanh/SIEM/datasets/v1-interval-web-fixture/native-logs/access.log</location>
+  <log_format>apache</log_format>
+  <only-future-events>yes</only-future-events>
+</localfile>

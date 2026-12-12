@@ -1,0 +1,17 @@
+{
+  "version": "wazuh-alert-quality-1",
+  "tcp_partitions": {"fit": "russellmitchell", "calibration": "santos", "retrospective": "fox"},
+  "support_partitions": {"fit": ["harrison", "russellmitchell", "wardbeck", "wilson"], "calibration": ["santos", "shaw", "wheeler"], "retrospective": ["fox"]},
+  "support_gate": {"native_rows_per_role": 256, "network_rows_per_role": 1000, "native_subtype_rows_per_role": 16, "min_local_schema_witnesses": 5, "local_ecdf_verified_routine_min": 200, "local_ecdf_min_acquisitions": 2},
+  "tcp_candidates": {"A": "frozen_context", "B": "fit_iqr_asinh", "C": "drop_flow_age", "D": "transport_without_flow", "E": "frozen_context_history"},
+  "candidate_gate": {"rows_per_role": 1000, "min_variation": 4, "min_distinct_context": 100, "min_distinct_calibration_scores": 50, "max_calibration_tie_fraction": 0.20, "regional_support_improvement_pp": 10, "stress_min_rank_spearman": 0.90, "stress_min_top20_overlap": 10},
+  "percentile_robust_iqr_floor": 0.05,
+  "contamination_timing_replacement_fraction": 0.05,
+  "guard_seconds": 300,
+  "seed": 42,
+  "probe_pairs_per_testbed": 48,
+  "blind_review_size": 40,
+  "rank_weights": {"severity": 0.0, "anomaly": 1.0, "hybrid_30": 0.3, "hybrid_50": 0.5, "hybrid_70": 0.7},
+  "local_replay_and_fox_scope": "reused development / retrospective cohorts; descriptive shift and stability; no quality or production promotion",
+  "production_registry": "frozen baseline; no weight change from score disagreement"
+}

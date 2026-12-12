@@ -7,7 +7,16 @@
 !.env.template
 !*.example.env
 /.secrets/
+.ssh/
 .netrc
+.pypirc
+.npmrc
+.envrc
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.kdbx
 *.pem
 *.key
 *.crt
@@ -40,6 +49,28 @@ secrets.yaml
 /raw/
 /snapshots/
 /logs/
+.local/
+evidence/
+backups/
+raw-exports/
+raw_exports/
+blind-review-packet/
+raw-manager*.ndjson
+raw-manager*.jsonl
+raw-manager*.json
+raw-alerts*.ndjson
+raw-alerts*.jsonl
+raw-alerts*.json
+rank-input.jsonl
+polls.jsonl
+manager-alert-ids.txt
+shadow-alert-ids.txt
+analyst-review.csv
+reviewer-*.jsonl
+review-cohort.json
+ai-assisted-reference-labels.json
+operator-approval.txt
+local-host-experiment-approval.txt
 alerts.json
 alerts.json.*
 eve.json
@@ -52,6 +83,14 @@ predictions*.jsonl
 *.ova
 *.iso
 *.log
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+*.tgz
+*.zip
+*.7z
+*.bundle
 
 # Local ML runtime, caches and outputs
 .venv/
@@ -77,6 +116,10 @@ htmlcov/
 /runs/
 /checkpoints/
 /release-staging/
+runtime-state/
+checkpoint.json
+checkpoint.*.json
+writer.lock
 models/
 *.joblib
 *.pkl
@@ -95,6 +138,27 @@ models/
 *.npz
 *.parquet
 
+# Public documentation allowlist. Research reports stay local.
+/*.md
+!/README.md
+!/MODEL_ARTIFACT_CATALOG.md
+/docs/**/*.md
+!/docs/architecture.md
+/ml/reports/**/*.md
+!/ml/reports/tools/**/*.md
+!/ml/reports/BASE_AI_V1_CONSOLIDATED_EVALUATION_REPORT.md
+!/ml/reports/BASE_AI_V2_CONSOLIDATED_FINAL_REPORT.md
+/ml/v2/STATUS.md
+/ml/history/unsw-v1/README.md
+/.agents/skills/*/SKILL.md
+/attack/attack-playbook.md
+/scripts/README.md
+/wordlists/README.md
+/*-tests.txt
+/*-test-results.txt
+/ml/reports/*-tests.txt
+/ml/reports/*-test-results.txt
+
 # Local and temporary files
 /.tmp/
 /tmp/
@@ -107,3 +171,18 @@ models/
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+
+# Essential documentation
+!/ml/v2/STATUS.md
+!/docs/kill-chain.md
+!/scripts/README.md
+!/wordlists/README.md
+!/ml/history/unsw-v1/README.md
+
+# Web development
+node_modules/
+dist/
+build/
+.next/
+.vite/
+.streamlit/secrets.toml

@@ -1,0 +1,37 @@
+{
+  "version": "wazuh-generalized-20261209",
+  "guard_seconds": 300,
+  "seed": 42,
+  "sampling": {
+    "maximum_rows_per_group_acquisition_and_history_cohort": 1200,
+    "maximum_rows_per_group_and_role": 2400,
+    "largest_to_second_group_ratio": 2
+  },
+  "experimental_fit_gate": {
+    "host_rows_per_role": 256,
+    "host_group_rows_per_role": 16,
+    "network_rows_per_role": 1000,
+    "network_group_rows_per_role": 256,
+    "fit_acquisitions": 2,
+    "calibration_acquisitions": 1,
+    "observer_count_per_role": 3,
+    "minimum_distinct_fit_vectors": 100,
+    "minimum_variable_fit_columns": 4,
+    "minimum_additional_history_columns": 3,
+    "minimum_reference_hour_bins": 3,
+    "minimum_rows_per_reference_hour": 20
+  },
+  "ecdf_gate": {"minimum_distinct_raw_scores": 50, "maximum_tie_fraction": 0.2},
+  "experimental_shadow_gate": {
+    "minimum_local_group_witnesses": 5,
+    "maximum_local_out_of_reference_fraction": 0.25,
+    "maximum_local_saturation_fraction": 0.25,
+    "maximum_reference_group_ecdf_median_spread": 0.25,
+    "maximum_local_to_reference_group_median_gap": 0.25,
+    "minimum_network_common_tcp_shift_reduction": 0.1
+  },
+  "local_reference_gate": {"minimum_rows": 200, "minimum_independent_acquisitions": 2},
+  "production_gate": "separate and unchanged",
+  "reference_semantics": "guarded unlabeled, with exact known LDS auth positives removed where available",
+  "holdout_semantics": "fox outside fit/calibration by testbed, previously seen in earlier Base AI V2 research; pinned 955 local alerts are transfer evaluation only"
+}

@@ -1,0 +1,15 @@
+{
+  "version": "agent001-hg2-pooled-shadow-1",
+  "observer": "wazuh-manager/001",
+  "families": ["host_access", "file_integrity"],
+  "artifact_directory": "../datasets/local-adaptation/prepared/agent001-20261212T083705117816262Z",
+  "inventory_sha256": "aff4fbc4352dd814f81375212e7f9cc327b567d48af5ac7f058ab4f265ba12af",
+  "feature_contracts_sha256": "e816b742a7eeb76edc9e8bcb6b9a77cd40b3350525d65fa7c42a2aa1ca3b6607",
+  "scoring_policy_sha256": "971244d38385a9d688e28df25a93c9f5ea60a371965383f2817fd0c11367be89",
+  "scikit_learn_version": "1.6.1",
+  "wazuh_container": "wazuh-manager",
+  "wazuh_alerts_path": "/var/ossec/logs/alerts/alerts.json",
+  "read_limit_bytes": 1048576,
+  "output_limit_bytes": 268435456,
+  "interval_seconds": 2
+}

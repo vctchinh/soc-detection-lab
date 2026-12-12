@@ -1,24 +1,41 @@
-# SOC Detection Lab - Phat hien tan cong theo MITRE ATT&CK
+# SOC Detection Lab
 
-> Home lab mo phong mot Security Operations Center thu nho: Suricata (NIDS) +
-> Wazuh (HIDS/SIEM) phat hien va tuong quan mot chuoi tan cong hoan chinh,
-> anh xa chuan MITRE ATT&CK, truc quan hoa tren dashboard tu dung.
+Home lab mô phỏng SOC để minh họa luồng từ phát hiện đến điều tra. **Suricata** phát cảnh báo mạng. **Wazuh** thu thập cảnh báo từ host và Suricata, áp dụng rule tương quan và lưu dữ liệu để analyst kiểm tra. Hai pipeline ML đọc bản sao cảnh báo và ghi kết quả riêng cho demo. [Kiến trúc lab](docs/architecture.md) · [Rules Wazuh](wazuh/rules/local_rules.xml) · [Rules Suricata](suricata/local.rules)
 
-## AIT Base AI V1
+## Hai pipeline ML
 
-Base AI V1 đã được clean retrain và đánh giá ở trạng thái **thử nghiệm offline**. Pipeline đọc trực tiếp annotation TXT từ AIT-ADS cho hai benchmark riêng: dự đoán nhóm phase theo nhãn thời gian và phân loại alert có annotation dương. Source, cấu hình và unit tests được chia sẻ bằng Git. Dataset được chia sẻ riêng, mỗi thành viên tự huấn luyện và lưu bundle tại `ml/artifacts/`.
+- **Base AI V1 · Behavior Classification.** Supervised classification theo taxonomy Interval và Annotation, có feature ngữ nghĩa, lịch sử hành vi và open-set rejection. Frozen Interval và Annotation là baseline. Semantic Annotation D Extra Trees là ứng viên thử nghiệm. Đánh giá local còn giới hạn về độ đại diện và số mẫu dương. [Tổng kết V1](ml/reports/BASE_AI_V1_CONSOLIDATED_EVALUATION_REPORT.md)
+- **Base AI V2 · Anomaly Detection.** Isolation Forest và ECDF đo độ khác thường. H-G2 Pooled Host đã chạy live ở `EXPERIMENTAL_SHADOW_MODE`. Wazuh Severity vẫn quyết định ưu tiên. Gate ranking chính thức chưa được thông qua và Network chưa được kiểm chứng live. Semantic Context được xuất riêng. [Tổng kết V2](ml/reports/BASE_AI_V2_CONSOLIDATED_FINAL_REPORT.md)
 
-- [Cài đặt, chuẩn bị dữ liệu và tái tạo artifact](ml/README.md)
-- [Ổn định pipeline TXT](ml/reports/AIT_BASE_AI_V1_STABILIZATION_REPORT.md)
-- [Kết quả clean retrain](ml/reports/AIT_BASE_AI_V1_RETRAIN_REPORT.md)
-- [Đối chiếu tái lập với V1](ml/reports/AIT_BASE_AI_V1_REPRODUCIBILITY_REPORT.md)
-- [Checklist checkpoint GitHub](GITHUB_CHECKPOINT_REPORT.md)
+## Bắt đầu trên máy mới
 
-## Kien truc
+Sau khi branch pre-integration có trên GitHub, clone trực tiếp branch chứa cả V1 và V2.
+
+```bash
+git clone --branch chore/pre-integration-cleanup https://github.com/vctchinh/soc-detection-lab.git
+cd soc-detection-lab
+```
+
+Dùng Linux/WSL với Python 3.12.3, tạo `.venv` và cài `ml/requirements.txt`. Từ clone sạch có thể huấn luyện V1 bằng **AIT-ADS** và chạy pilot V2 DNS bằng **AIT-ADS + AIT-LDS v2.1** tải từ nguồn phát hành. V2 Host Adaptation cần acquisition Wazuh riêng, review và checkpoint theo protocol. Với quyền truy cập gói frozen, có thể phục hồi bundle đã pin rồi chạy inference offline trên Manager JSONL. [Cài đặt, dữ liệu, huấn luyện và kiểm thử](ml/README.md) · [Model Artifact Catalog](MODEL_ARTIFACT_CATALOG.md)
+
+Giai đoạn tiếp theo là **Local SOC Web** cho demo đồ án. Giao diện dự kiến hiển thị cảnh báo gốc, mức ưu tiên Wazuh, nhãn/abstain V1 và kết quả V2 shadow cạnh nhau.
+
+## Cấu trúc repository
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `wazuh/`, `suricata/` | Rules và cấu hình mẫu của SIEM và IDS |
+| `ml/src/siem_ml/`, `ml/configs/`, `ml/tests/` | Pipeline, config và tests V1 |
+| `ml/v2/{src,tools,config,tests}/` | Pipeline, công cụ và tests V2 |
+| `ml/experiments/` | Semantic V1, các nghiên cứu bổ trợ và prototype Semantic Context V2 |
+| `docs/`, `ml/reports/` | Kiến trúc và hai báo cáo tổng kết. Công cụ dưới `ml/reports/tools/` vẫn đi cùng source. |
+| `../datasets/`, `ml/artifacts/`, `ml/outputs/` | Dữ liệu, bundle và kết quả chạy được lưu riêng ngoài Git |
+
+## Kiến trúc
 ![Architecture](docs/screenshots/day6/soc-dashboard.png)
-- **Attacker:** Kali Linux (192.168.56.30)
-- **Victim:** Ubuntu 22.04 + Suricata + Wazuh agent (192.168.56.20)
-- **SIEM:** Wazuh manager/indexer/dashboard (Docker trong WSL2)
+- Máy lab dùng để tạo tình huống đối chứng.
+- Ubuntu chạy Wazuh Agent và Suricata.
+- Wazuh Manager, Indexer và Dashboard có thể chạy trong Docker.
 
 ## Tinh nang chinh
 - Phat hien da tang: recon -> port scan -> brute force -> account takeover
@@ -47,16 +64,9 @@ Base AI V1 đã được clean retrain và đánh giá ở trạng thái **thử
 | Command and Control: Suricata Drive REST API polling | T1102.002, T1071.001 | 100207 | 13 |
 | Correlation: googleapis beacon + shell spawn on same host | T1102.002, T1059.004, T1071.001 | 100210 | 15 |
 | Correlation: googleapis beacon + crontab persistence | T1102.002, T1053.003 | 100211 | 15 |
+## Tái lập lab
 
-
-
-
-## Trien khai lai
-Xem docs/architecture.md va docs/network-setup.md.
-1. Clone wazuh-docker (v4.9.0), chay single-node.
-2. Copy wazuh/rules/local_rules.xml vao manager, restart.
-3. Copy suricata/local.rules vao Victim.
-4. Import dashboards/soc-lab-dashboard.ndjson.
+Repository lưu rules và cấu hình mẫu. Cấu hình triển khai và dữ liệu của môi trường lab do nhóm vận hành quản lý riêng. Các tham chiếu evidence trong báo cáo tổng kết trỏ tới hồ sơ nghiên cứu local. [Kiến trúc](docs/architecture.md) · [Huấn luyện và inference](ml/README.md) · [Phục hồi bundle và evidence](MODEL_ARTIFACT_CATALOG.md)
 
 ## Bai hoc rut ra
 - Vi sao tach custom rule khoi ruleset goc (chuan doanh nghiep)

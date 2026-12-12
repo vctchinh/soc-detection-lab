@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scripted SIEM lab workload activity timeline",
+  "description": "Each line is a start or finish record. A start may remain unmatched after interruption. Outcomes describe observed actions and are not labels on alerts.",
+  "type": "object",
+  "required": ["schema", "acquisition_id", "activity", "record", "utc"],
+  "properties": {
+    "schema": {"const": "wazuh-scripted-workload-1"},
+    "acquisition_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},
+    "record": {"enum": ["start", "finish"]},
+    "utc": {"type": "string", "format": "date-time"},
+    "activity": {
+      "type": "object",
+      "required": ["id", "kind", "variant", "offset_seconds", "phase"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "maximum": 2000},
+        "kind": {"enum": ["ssh", "monitor", "admin", "sudo", "fim", "icmp", "dns", "udp", "http", "auth-policy"]},
+        "variant": {"type": "string"},
+        "offset_seconds": {"type": "integer", "minimum": 0},
+        "phase": {"enum": ["prelude", "workload"]}
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["ok", "error", "skipped", "denied_without_credential", "unexpected_outcome"]},
+        "reason": {"type": "string"},
+        "exit_code": {"type": "integer"},
+        "protocol": {"enum": ["tcp", "udp", "icmp"]},
+        "client_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "remote_ip": {"type": "string", "format": "ipv4"},
+        "remote_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "http_status": {"type": "integer", "minimum": 100, "maximum": 599},
+        "dns_rcode": {"type": "integer", "minimum": 0, "maximum": 15},
+        "dns_answers": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "dns_scope": {"const": "ubuntu_loopback_localhost"},
+        "dns_response_observed": {"type": "boolean"},
+        "dns_rcode_name": {"type": "string"},
+        "dns_answer_observed": {"type": "boolean"},
+        "ubuntu_started_utc": {"type": "string", "format": "date-time"},
+        "ubuntu_finished_utc": {"type": "string", "format": "date-time"},
+        "path": {"type": "string"},
+        "fim_stages": {
+          "type": "array", "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["operation", "utc"],
+            "properties": {
+              "operation": {"enum": ["create", "modify", "delete"]},
+              "utc": {"type": "string", "format": "date-time"}
+            }
+          }
+        },
+        "ssh_connection": {
+          "type": "object",
+          "required": ["client", "client_port", "server", "server_port"],
+          "properties": {
+            "client": {"type": "string", "format": "ipv4"},
+            "server": {"type": "string", "format": "ipv4"},
+            "client_port": {"type": "integer", "minimum": 1, "maximum": 65535},
+            "server_port": {"const": 22}
+          }
+        }
+      }
+    }
+  },
+  "if": {"properties": {"record": {"const": "finish"}}},
+  "then": {"required": ["outcome"]},
+  "else": {"not": {"required": ["outcome"]}},
+  "additionalProperties": false
+}

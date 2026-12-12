@@ -1,0 +1,30 @@
+{
+  "version": "wazuh-scripted-workload-1",
+  "profiles": {
+    "pilot": {
+      "role": "unknown", "split": "unassigned", "minutes": 12, "interval_seconds": 19,
+      "mix": {"ssh": 4, "monitor": 3, "admin": 2, "fim": 2, "icmp": 2, "dns": 2, "udp": 1, "http": 2, "sudo": 1},
+      "opening": ["ssh", "fim", "icmp", "dns", "udp", "http", "sudo", "admin", "monitor"]
+    },
+    "host-fit": {
+      "role": "routine-reference-candidate", "split": "fit", "minutes": 45, "interval_seconds": 17,
+      "mix": {"ssh": 4, "monitor": 4, "admin": 4, "fim": 1, "sudo": 2},
+      "opening": ["ssh", "admin", "monitor", "fim", "sudo"]
+    },
+    "host-calibration": {
+      "role": "routine-reference-candidate", "split": "calibration", "minutes": 45, "interval_seconds": 23,
+      "mix": {"ssh": 4, "monitor": 3, "admin": 2, "fim": 1, "sudo": 1},
+      "opening": ["ssh", "monitor", "admin", "fim", "sudo"]
+    },
+    "network-reference": {
+      "role": "routine-reference-candidate", "split": "calibration", "minutes": 45, "interval_seconds": 20,
+      "mix": {"ssh": 3, "icmp": 3, "dns": 3, "udp": 1, "http": 3},
+      "opening": ["ssh", "icmp", "dns", "udp", "http"]
+    },
+    "mixed-evaluation": {
+      "role": "evaluation", "split": "evaluation", "minutes": 18, "interval_seconds": 24,
+      "mix": {"ssh": 3, "monitor": 2, "admin": 2, "fim": 2, "icmp": 3, "dns": 2, "udp": 1, "http": 2, "sudo": 1},
+      "opening": ["ssh", "fim", "monitor", "icmp", "dns", "udp", "http"]
+    }
+  }
+}

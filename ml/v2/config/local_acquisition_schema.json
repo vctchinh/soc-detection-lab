@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finalized Wazuh Manager local acquisition metadata",
+  "description": "Publish with alerts.jsonl, collection_stats.json and SHA256SUMS. Definitions cover the operator declaration, collection statistics, and the optional independent review map.",
+  "type": "object",
+  "required": [
+    "schema", "acquisition_id", "collector_version", "container", "source_path", "start_mode", "initialized_at_utc",
+    "declaration", "provenance_status", "start_utc", "end_utc", "finalized_at_utc",
+    "first_event_utc", "last_event_utc", "event_count", "duplicate_count", "collection_gap_count",
+    "warm_history_availability", "final_source_cursor", "receipt_sha256", "chunk_count"
+  ],
+  "properties": {
+    "schema": {"const": "wazuh-local-acquisition-1"},
+    "acquisition_id": {"$ref": "#/$defs/id"},
+    "collector_version": {"const": "wazuh-local-collector-1"},
+    "container": {"$ref": "#/$defs/id"},
+    "source_path": {"type": "string", "pattern": "^/"},
+    "start_mode": {"enum": ["end", "beginning"]},
+    "initialized_at_utc": {"type": "string", "format": "date-time"},
+    "declaration": {"$ref": "#/$defs/declaration"},
+    "provenance_status": {"const": "declared_unverified"},
+    "start_utc": {"type": "string", "format": "date-time"},
+    "end_utc": {"type": "string", "format": "date-time"},
+    "finalized_at_utc": {"type": "string", "format": "date-time"},
+    "first_event_utc": {"type": ["string", "null"], "format": "date-time"},
+    "last_event_utc": {"type": ["string", "null"], "format": "date-time"},
+    "event_count": {"$ref": "#/$defs/count"},
+    "duplicate_count": {"$ref": "#/$defs/count"},
+    "collection_gap_count": {"$ref": "#/$defs/count"},
+    "warm_history_availability": {"enum": ["clock_witness_300s_requires_analyzer", "no_300s_clock_witness"]},
+    "final_source_cursor": {
+      "type": "object",
+      "required": ["inode", "offset", "anchor"],
+      "properties": {
+        "inode": {"type": "string", "pattern": "^[0-9]+:[0-9]+:[0-9]+$"},
+        "offset": {"$ref": "#/$defs/count"},
+        "anchor": {"type": "string", "pattern": "^[0-9a-f]{0,512}$"}
+      }
+    },
+    "receipt_sha256": {"$ref": "#/$defs/sha256"},
+    "chunk_count": {"$ref": "#/$defs/count"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "count": {"type": "integer", "minimum": 0},
+    "description": {"type": "string", "minLength": 1},
+    "declaration": {
+      "type": "object",
+      "required": ["manager_version", "agent_version", "suricata_version", "ruleset_identity",
+                   "fim_configuration_identity", "scenario", "independence_group", "role", "intended_split"],
+      "properties": {
+        "manager_version": {"$ref": "#/$defs/description"},
+        "agent_version": {"$ref": "#/$defs/description"},
+        "suricata_version": {"$ref": "#/$defs/description"},
+        "ruleset_identity": {"$ref": "#/$defs/description"},
+        "fim_configuration_identity": {"$ref": "#/$defs/description"},
+        "scenario": {"$ref": "#/$defs/description"},
+        "independence_group": {"$ref": "#/$defs/id"},
+        "role": {"enum": ["routine-reference-candidate", "security-testing", "evaluation", "unknown"]},
+        "intended_split": {"enum": ["unassigned", "fit", "calibration", "evaluation"]}
+      },
+      "if": {"properties": {"role": {"const": "routine-reference-candidate"}}},
+      "then": {"properties": {"intended_split": {"enum": ["unassigned", "fit", "calibration"]}}},
+      "else": {"properties": {"intended_split": {"enum": ["unassigned", "evaluation"]}}}
+    },
+    "chunk": {
+      "type": "object",
+      "required": ["sequence", "sha256", "bytes", "events", "first_event", "inode", "source_from_offset", "source_to_offset"],
+      "properties": {
+        "sequence": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "events": {"type": "integer", "minimum": 1},
+        "first_event": {"type": "integer", "minimum": 1},
+        "inode": {"type": "string"},
+        "source_from_offset": {"$ref": "#/$defs/count"},
+        "source_to_offset": {"$ref": "#/$defs/count"}
+      }
+    },
+    "collection_stats": {
+      "type": "object",
+      "required": ["event_count", "duplicate_count", "identity_conflict_count", "invalid_count", "gap_count",
+                   "payload_bytes", "chunks", "notices"],
+      "properties": {
+        "event_count": {"$ref": "#/$defs/count"},
+        "duplicate_count": {"$ref": "#/$defs/count"},
+        "identity_conflict_count": {"$ref": "#/$defs/count"},
+        "invalid_count": {"$ref": "#/$defs/count"},
+        "gap_count": {"$ref": "#/$defs/count"},
+        "payload_bytes": {"$ref": "#/$defs/count"},
+        "chunks": {"type": "array", "items": {"$ref": "#/$defs/chunk"}},
+        "notices": {"type": "array", "items": {
+          "type": "object",
+          "required": ["kind", "observed_at_utc", "after_event_count", "continuity_reset"],
+          "properties": {
+            "kind": {"type": "string"},
+            "observed_at_utc": {"type": "string", "format": "date-time"},
+            "after_event_count": {"$ref": "#/$defs/count"},
+            "continuity_reset": {"type": "boolean"}
+          }
+        }}
+      }
+    },
+    "review_map": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["manifest_sha256", "independence_group", "intended_split", "reviewer", "reviewed_at_utc",
+                     "routine_reference_verified", "independence_verified", "contamination_reviewed", "evidence"],
+        "properties": {
+          "manifest_sha256": {"$ref": "#/$defs/sha256"},
+          "independence_group": {"$ref": "#/$defs/id"},
+          "intended_split": {"enum": ["fit", "calibration"]},
+          "reviewer": {"$ref": "#/$defs/description"},
+          "reviewed_at_utc": {"type": "string", "format": "date-time"},
+          "routine_reference_verified": {"type": "boolean"},
+          "independence_verified": {"type": "boolean"},
+          "contamination_reviewed": {"type": "boolean"},
+          "evidence": {"$ref": "#/$defs/description"}
+        }
+      }
+    }
+  }
+}

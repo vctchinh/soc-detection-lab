@@ -1,0 +1,16 @@
+{
+  "schema": "public-raw-behavioral-pilot-1",
+  "candidate_order": ["context", "context_history"],
+  "gate": {
+    "min_paired_rows_per_reference": 1000,
+    "min_peers_per_reference": 10,
+    "min_utc_hours_per_reference": 4,
+    "min_rows_per_supported_hour": 25,
+    "min_variable_columns": 4,
+    "min_distinct_vectors": 100,
+    "min_history_variable_columns": 3,
+    "min_history_warm_fraction": 0.90
+  },
+  "sampling": {"max_rows_per_reference": 12000, "seed": 42},
+  "evaluation": {"top_k": [10, 100, 1000], "ecdf_threshold": 0.99, "row_cap": 500000, "batch": 1000}
+}
